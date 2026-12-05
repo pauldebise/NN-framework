@@ -22,9 +22,9 @@
 ## Demo
 
 <p align="center">
-  <img src="docs/assets/demo.gif" alt="PyQt5 demo: drawing a 7 and the network predicting 7 with 99% confidence" width="800">
+  <img src="docs/assets/demo.gif" alt="PyQt5 demo: drawing a 4 with live probability bars and a final 4 prediction at 99% confidence" width="800">
 </p>
-<p align="center"><em>Drawing a 7 in the PyQt5 demo; the network predicts 7 with 99% confidence.</em></p>
+<p align="center"><em>Drawing a 4 in the PyQt5 demo; the prediction updates live and ends at 4 with 99% confidence.</em></p>
 
 ## Key features
 
