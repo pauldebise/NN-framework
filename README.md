@@ -19,6 +19,13 @@
 
 **NN-framework** is a small, hand-made neural network library written from scratch to understand what happens inside a dense network. It implements the forward pass, backpropagation, the optimizer and the training loop directly with NumPy, then uses the same network to classify handwritten digits from MNIST and to power a small PyQt5 drawing app.
 
+## Demo
+
+<p align="center">
+  <img src="docs/assets/demo.gif" alt="PyQt5 demo: drawing a 7 and the network predicting 7 with 99% confidence" width="800">
+</p>
+<p align="center"><em>Drawing a 7 in the PyQt5 demo; the network predicts 7 with 99% confidence.</em></p>
+
 ## Key features
 
 * **NumPy core:** dense layers, activations, losses, backpropagation and vanilla SGD — no autograd.
