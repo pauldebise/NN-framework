@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+  <title id="title">NN-framework architecture</title>
+  <desc id="desc">Training and inference pipeline for a dense neural network: MNIST CSV, normalization, three dense layers with activations, cross-entropy loss, backpropagation with SGD, and a PyQt5 drawing interface.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b949e"/>
+    </marker>
+  </defs>
+
+  <style>
+    .bg { fill: #0d1117; }
+    .box { fill: #161b22; stroke: #30363d; stroke-width: 1.5; }
+    .box-accent { stroke: #58a6ff; }
+    .box-loss { stroke: #d29922; }
+    .box-out { stroke: #3fb950; }
+    .title { fill: #c9d1d9; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; text-anchor: middle; }
+    .sub { fill: #8b949e; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+    .section { fill: #58a6ff; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; }
+    .caption { fill: #8b949e; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; }
+    .brand { fill: #c9d1d9; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 700; }
+    .brand-sub { fill: #8b949e; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; }
+    .arrow { stroke: #58a6ff; stroke-width: 1.5; fill: none; }
+    .feedback { stroke: #8b949e; stroke-width: 1.2; fill: none; stroke-dasharray: 4 4; }
+    .divider { stroke: #30363d; stroke-width: 1; stroke-dasharray: 2 6; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="1000" height="420" rx="0"/>
+
+  <text class="brand" x="30" y="30">NN-framework</text>
+  <text class="brand-sub" x="30" y="49">dense network pipeline</text>
+
+  <text class="section" x="30" y="82">TRAINING</text>
+
+  <!-- Training boxes -->
+  <rect class="box" x="30" y="100" width="140" height="64" rx="8"/>
+  <text class="title" x="100" y="127">MNIST CSV</text>
+  <text class="sub" x="100" y="146">60k train · 10k test</text>
+
+  <rect class="box" x="190" y="100" width="140" height="64" rx="8"/>
+  <text class="title" x="260" y="127">Normalize</text>
+  <text class="sub" x="260" y="146">one-hot labels</text>
+
+  <rect class="box box-accent" x="350" y="100" width="140" height="64" rx="8"/>
+  <text class="title" x="420" y="127">Dense 784→64</text>
+  <text class="sub" x="420" y="146">LeakyReLU</text>
+
+  <rect class="box box-accent" x="510" y="100" width="140" height="64" rx="8"/>
+  <text class="title" x="580" y="127">Dense 64→16</text>
+  <text class="sub" x="580" y="146">LeakyReLU</text>
+
+  <rect class="box box-accent" x="670" y="100" width="140" height="64" rx="8"/>
+  <text class="title" x="740" y="127">Dense 16→10</text>
+  <text class="sub" x="740" y="146">Softmax</text>
+
+  <rect class="box box-loss" x="830" y="100" width="140" height="64" rx="8"/>
+  <text class="title" x="900" y="127">Cross-entropy</text>
+  <text class="sub" x="900" y="146">loss</text>
+
+  <!-- Training arrows -->
+  <line class="arrow" x1="170" y1="132" x2="188" y2="132" marker-end="url(#arrow)"/>
+  <line class="arrow" x1="330" y1="132" x2="348" y2="132" marker-end="url(#arrow)"/>
+  <line class="arrow" x1="490" y1="132" x2="508" y2="132" marker-end="url(#arrow)"/>
+  <line class="arrow" x1="650" y1="132" x2="668" y2="132" marker-end="url(#arrow)"/>
+  <line class="arrow" x1="810" y1="132" x2="828" y2="132" marker-end="url(#arrow)"/>
+
+  <!-- Backpropagation feedback -->
+  <path class="feedback" d="M 900 164 V 210 H 420 V 166" marker-end="url(#arrow-muted)"/>
+  <text class="caption" x="660" y="228" text-anchor="middle">backpropagation + SGD · learning rate 0.05 · batch 256</text>
+
+  <line class="divider" x1="30" y1="258" x2="970" y2="258"/>
+
+  <text class="section" x="30" y="288">INFERENCE</text>
+
+  <!-- Inference boxes -->
+  <rect class="box" x="30" y="306" width="200" height="64" rx="8"/>
+  <text class="title" x="130" y="333">PyQt5 canvas</text>
+  <text class="sub" x="130" y="352">280 × 280 drawing</text>
+
+  <rect class="box" x="270" y="306" width="200" height="64" rx="8"/>
+  <text class="title" x="370" y="333">Preprocess</text>
+  <text class="sub" x="370" y="352">crop · center · 28×28</text>
+
+  <rect class="box box-accent" x="510" y="306" width="200" height="64" rx="8"/>
+  <text class="title" x="610" y="333">Network</text>
+  <text class="sub" x="610" y="352">JSON weights</text>
+
+  <rect class="box box-out" x="750" y="306" width="200" height="64" rx="8"/>
+  <text class="title" x="850" y="333">Prediction</text>
+  <text class="sub" x="850" y="352">digit + probabilities</text>
+
+  <!-- Inference arrows -->
+  <line class="arrow" x1="230" y1="338" x2="268" y2="338" marker-end="url(#arrow)"/>
+  <line class="arrow" x1="470" y1="338" x2="508" y2="338" marker-end="url(#arrow)"/>
+  <line class="arrow" x1="710" y1="338" x2="748" y2="338" marker-end="url(#arrow)"/>
+
+  <text class="caption" x="970" y="400" text-anchor="end">the same Network class is used for training and inference</text>
+</svg>
