@@ -72,6 +72,13 @@ This trains the network for 70 epochs (learning rate 0.05, batch size 256), save
 
 The example configuration and the model definition live in `main.py`. The optimizer is SGD.
 
+## Results
+
+<p align="center">
+  <img src="docs/assets/training.png" alt="Training and validation accuracy and loss over 70 epochs" width="900">
+</p>
+<p align="center"><em>70 epochs on MNIST: training accuracy reaches ~99%, while validation plateaus around 97.5% — a mild overfit.</em></p>
+
 ## Tests
 
 ```bash
